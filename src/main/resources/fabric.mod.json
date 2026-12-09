@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "botbrain",
+  "version": "${version}",
+  "name": "BotBrain",
+  "description": "Talk to Carpet bots in plain English. They walk, mine, craft, smelt, hunt, guard your base and keep themselves alive.",
+  "authors": ["BotBrain"],
+  "license": "MIT",
+  "icon": "assets/botbrain/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.mcbot.BotBrain"]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "recommends": {
+    "carpet": "*"
+  }
+}

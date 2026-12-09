@@ -1,0 +1,11 @@
+name = "botbrain-brain"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Workers AI: free daily allowance, no API key needed.
+[ai]
+binding = "AI"
+
+[vars]
+# The fp8 build costs about half the daily allowance per request of the plain 8B model.
+MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8"
