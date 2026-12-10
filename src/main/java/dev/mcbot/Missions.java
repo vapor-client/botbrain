@@ -12,7 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -62,8 +62,8 @@ final class Missions {
     }
 
     /**
-     * Works out how to get an item from what the bot carries (gathering, crafting, smelting) and starts doing it.
-     * Returns the plan so the caller can report it; nothing starts if the plan has an error or no steps.
+- Works out how to get an item from what the bot carries (gathering, crafting, smelting) and starts doing it.
+- Returns the plan so the caller can report it; nothing starts if the plan has an error or no steps.
      */
     static Crafting.Result startPlan(MinecraftServer server, ServerPlayer p, String bot, String item, int count) {
         return startPlan(server, p, bot, item, count, null);
@@ -152,7 +152,7 @@ final class Missions {
                 center.getX() - radius, center.getY() - 6, center.getZ() - radius,
                 center.getX() + radius + 1, center.getY() + 6, center.getZ() + radius + 1);
             List<Entity> mobs = level.getEntitiesOfClass(Entity.class, box,
-                e -> e.isAlive() && e.getType().getCategory() == MobCategory.MONSTER && e.getType() != EntityType.CREEPER);
+                e -> e.isAlive() && e.getType().getCategory() == MobCategory.MONSTER && e.getType() != EntityTypes.CREEPER);
 
             Entity target = null;
             double best = Double.MAX_VALUE;
@@ -269,7 +269,7 @@ final class Missions {
             BlockPos c = p.blockPosition();
             AABB box = new AABB(c.getX() - 64, c.getY() - 40, c.getZ() - 64, c.getX() + 64, c.getY() + 40, c.getZ() + 64);
             List<Entity> villagers = p.level().getEntitiesOfClass(Entity.class, box,
-                e -> e.isAlive() && e.getType() == EntityType.VILLAGER);
+                e -> e.isAlive() && e.getType() == EntityTypes.VILLAGER);
             return villagers.size() < 2 ? null : villagers.get(0).blockPosition();
         }
     }
