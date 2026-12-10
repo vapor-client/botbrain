@@ -11,6 +11,7 @@ import java.util.List;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.item.ItemStack;
@@ -50,8 +51,8 @@ final class Jobs {
     // ------------------------------------------------------------------ mining
 
     /**
-     * Mines blocks until the bot carries `count` more of the item. Finds the nearest matching block that has open
-     * air beside it (so it can be reached without digging), walks next to it, equips the best tool and digs.
+- Mines blocks until the bot carries `count` more of the item. Finds the nearest matching block that has open
+- air beside it (so it can be reached without digging), walks next to it, equips the best tool and digs.
      */
     static final class Mine implements Job {
         private enum Phase { SEARCH, WALK, DIG, COLLECT }
@@ -186,8 +187,8 @@ final class Jobs {
         }
 
         /**
-         * The nearest target block. Normally one with open air beside it; with tunnel = true, any target at all,
-         * reached by digging to a cell beside it. Blocks touching lava are never chosen.
+- The nearest target block. Normally one with open air beside it; with tunnel = true, any target at all,
+- reached by digging to a cell beside it. Blocks touching lava are never chosen.
          */
         private Found find(Level level, ServerPlayer p, boolean tunnel) {
             BlockPos c = p.blockPosition();
@@ -235,8 +236,8 @@ final class Jobs {
         }
 
         /**
-         * A cell to stand in beside the block: open air next to it, at most 3 below it (so it is within reach),
-         * with clear space up the side. Null means the block is buried or out of reach without digging.
+- A cell to stand in beside the block: open air next to it, at most 3 below it (so it is within reach),
+- with clear space up the side. Null means the block is buried or out of reach without digging.
          */
         private static BlockPos standFor(PathGrid g, BlockPos b) {
             int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
@@ -263,10 +264,10 @@ final class Jobs {
 
     private static EntityType<?> preyFor(String item) {
         return switch (item) {
-            case "beef" -> EntityType.COW;
-            case "porkchop" -> EntityType.PIG;
-            case "mutton" -> EntityType.SHEEP;
-            case "chicken" -> EntityType.CHICKEN;
+            case "beef" -> EntityTypes.COW;
+            case "porkchop" -> EntityTypes.PIG;
+            case "mutton" -> EntityTypes.SHEEP;
+            case "chicken" -> EntityTypes.CHICKEN;
             default -> null;
         };
     }
@@ -495,8 +496,8 @@ final class Jobs {
     // ------------------------------------------------------------- smelting
 
     /**
-     * Smelts in a real furnace: loads the ingredient and coal, waits (about 10 seconds per item, as in the game)
-     * and takes the results. Places a furnace from the inventory if none is within reach.
+- Smelts in a real furnace: loads the ingredient and coal, waits (about 10 seconds per item, as in the game)
+- and takes the results. Places a furnace from the inventory if none is within reach.
      */
     static final class Smelt implements Job {
         private enum Phase { LOAD, WAIT }
