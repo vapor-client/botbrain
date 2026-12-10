@@ -9,14 +9,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.phys.AABB;
 
 /**
- * Keeps bots alive. Every quarter second it looks for monsters around each bot and asks {@link DangerPolicy} what to do:
- * run (towards its owner, else home, else away from the monsters), rest until recovered, then carry on. While it is running or
- * resting, the bot's jobs are paused; they pick up again afterwards.
+- Keeps bots alive. Every quarter second it looks for monsters around each bot and asks {@link DangerPolicy} what to do:
+- run (towards its owner, else home, else away from the monsters), rest until recovered, then carry on. While it is running or
+- resting, the bot's jobs are paused; they pick up again afterwards.
  */
 final class Danger {
     private static final Map<String, DangerPolicy.Memory> MEMORY = new ConcurrentHashMap<>();
@@ -94,7 +94,7 @@ final class Danger {
             double d = Math.sqrt(p.distanceToSqr(e));
             nearest = Math.min(nearest, d);
             if (d <= 10) near++;
-            if (e.getType() == EntityType.CREEPER) nearestCreeper = Math.min(nearestCreeper, d);
+            if (e.getType() == EntityTypes.CREEPER) nearestCreeper = Math.min(nearestCreeper, d);
         }
 
         DangerPolicy.Memory before = MEMORY.getOrDefault(key(name), DangerPolicy.Memory.start());
